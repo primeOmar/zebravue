@@ -1,0 +1,99 @@
+/* ============================================================
+   ZEBRAVUE — cinematic layer (homepage v2)
+   Rule: every effect has a static fallback (no JS / reduced motion).
+   ============================================================ */
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Italic serif accent in headings (editorial "Royal Palace" note) */
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 500; color: var(--gold-deep); }
+.section--dark h1 em, .section--dark h2 em, .closing h2 em, .ch h3 em { color: var(--gold-light); }
+
+.media-fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Statement ---------- */
+.st { padding-block: clamp(6rem, 16vw, 12rem); }
+.st__text { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1.12; letter-spacing: -.01em; color: var(--white); max-width: 22ch; max-width: 26ch; margin: 0; }
+.st__w--accent { font-style: italic; color: var(--gold-light); }
+.st__foot { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 6vw, 5rem); max-width: 36rem; margin-left: auto; border-top: 1px solid var(--line-dark); padding-top: 2rem; }
+.st__foot .link-arrow { color: var(--gold-light); }
+
+/* ---------- Division chapters ---------- */
+.ch { position: relative; background: var(--ink); color: var(--text-on-dark); }
+.ch__item { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+.ch__media { position: absolute; inset: 0; }
+.ch__media .imgslot { position: absolute; inset: 0; min-height: 0; }
+.ch__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,17,20,.92) 0%, rgba(16,17,20,.65) 38%, rgba(16,17,20,.12) 68%, rgba(16,17,20,.55) 100%), linear-gradient(0deg, rgba(16,17,20,.7), transparent 40%); }
+.ch__copy { position: relative; z-index: 2; padding-block: clamp(5rem, 12vh, 8rem) clamp(3rem, 9vh, 6rem); max-width: calc(36rem + 2 * var(--gutter)); margin-left: 0; margin-left: max(0px, calc((100vw - var(--wrap)) / 2)); }
+.ch__copy h3 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); color: var(--white); margin-bottom: 1.25rem; }
+.ch__index { font-family: var(--serif); font-size: 1.1rem; letter-spacing: .12em; color: var(--text-on-dark-muted); margin-bottom: 2rem; }
+.ch__index span { color: var(--gold-light); font-size: 1.6rem; }
+.ch__summary { color: var(--text-on-dark); font-size: 1.05rem; max-width: 34rem; }
+.ch__specs { margin: 1.75rem 0 2.25rem; border-top: 1px solid rgba(236,231,221,.18); }
+.ch__specs div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid rgba(236,231,221,.12); }
+.ch__specs dt { font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); padding-top: .2rem; }
+.ch__specs dd { margin: 0; font-size: .9rem; color: var(--text-on-dark); }
+.ch__rail { display: none; }
+
+/* Pinned mode (JS) */
+.ch.is-pinned .ch__stage { position: relative; height: 100svh; overflow: hidden; }
+.ch.is-pinned .ch__item { position: absolute; inset: 0; min-height: 0; }
+.ch.is-pinned .ch__item + .ch__item .ch__copy { pointer-events: none; }
+.ch.is-pinned .ch__rail {
+  display: flex; gap: 1.25rem; position: absolute; z-index: 5; right: var(--gutter); top: 50%; transform: translateY(-50%);
+}
+.ch__progress { position: relative; width: 1px; background: rgba(236,231,221,.2); }
+.ch__progress-fill { position: absolute; inset: 0; background: var(--gold-light); transform: scaleY(0); transform-origin: top; }
+.ch__rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.6rem; }
+.ch__rail li { margin: 0; }
+.ch__rail a { text-shadow: 0 1px 12px rgba(0,0,0,.6); display: flex; gap: .75rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-on-dark-muted) !important; text-decoration: none; transition: color .3s; }
+.ch__rail a span { color: rgba(236,231,221,.45); }
+.ch__rail li.is-active a { color: var(--white) !important; }
+.ch__rail li.is-active a span { color: var(--gold-light); }
+@media (max-width: 900px) {
+  .ch.is-pinned .ch__rail { top: auto; bottom: 1.25rem; right: auto; left: var(--gutter); transform: none; }
+  .ch.is-pinned .ch__rail ol { flex-direction: row; gap: 1rem; }
+  .ch.is-pinned .ch__rail a { font-size: 0; gap: 0; }
+  .ch.is-pinned .ch__rail a span { font-size: .75rem; }
+  .ch.is-pinned .ch__progress { display: none; }
+  .ch__shade { background: linear-gradient(0deg, rgba(16,17,20,.95) 0%, rgba(16,17,20,.7) 55%, rgba(16,17,20,.2) 100%); }
+  .ch__specs div { grid-template-columns: 5.5rem 1fr; }
+  .ch__copy { padding-bottom: 4.5rem; }
+}
+
+/* ---------- Destinations ---------- */
+.dest-intro { overflow: hidden; padding-bottom: 0; }
+.db { position: relative; padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem); }
+.db__name {
+  position: relative; z-index: 2; margin: 0 0 -0.14em; pointer-events: none;
+  font-family: var(--sans); font-weight: 900; font-size: clamp(5rem, 19vw, 18rem); line-height: .8; letter-spacing: -.055em;
+  color: var(--ink); white-space: nowrap; padding-left: var(--gutter);
+}
+.db--flip .db__name { text-align: right; padding-right: var(--gutter); }
+.db__grid { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+@media (min-width: 900px) { .db__grid { grid-template-columns: 7fr 4fr; } .db--flip .db__frame { order: 2; } .db--flip .db__grid { grid-template-columns: 4fr 7fr; } }
+.db__frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.db__media { position: absolute; inset: 0; }
+.db__media .imgslot { position: absolute; inset: 0; min-height: 0; }
+.db__copy h3 { font-size: clamp(2rem, 3vw, 2.6rem); }
+.db__places { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); line-height: 2; }
+
+/* ---------- Pillars & section head tweaks ---------- */
+.pillar__n { font-family: var(--serif); font-size: 1.1rem; color: var(--gold-light); margin-bottom: 1.5rem; }
+.section-head--split { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+.section-head--split > div { max-width: 46rem; }
+
+/* ---------- Closing ---------- */
+.closing { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; color: var(--text-on-dark); background: var(--ink); isolation: isolate; }
+.closing__media { position: absolute; inset: 0; z-index: -2; }
+.closing__shade { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 30% 60%, rgba(16,17,20,.82), rgba(16,17,20,.45) 70%), linear-gradient(0deg, rgba(16,17,20,.8), transparent 50%); }
+.closing__inner { padding-block: clamp(6rem, 14vw, 10rem); }
+.closing h2 { color: var(--white); font-size: clamp(2.8rem, 7vw, 6rem); max-width: 14ch; margin-top: 1.5rem; }
+.closing .lede { color: var(--text-on-dark); }
+.closing__contact { margin-top: 3rem; }
+.closing__contact .contact-list { display: flex; flex-wrap: wrap; gap: 0 2.5rem; }
+
+/* Muted text on dark grounds must stay readable (contrast) */
+.section--dark .muted, .section--charcoal .muted, .closing .muted { color: var(--text-on-dark-muted); }

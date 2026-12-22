@@ -1,0 +1,21 @@
+{
+  "domain": null,
+  "logo": "/brand/logo-full.png",
+  "contact": {
+    "email": null,
+    "phone": null,
+    "whatsapp": null,
+    "address": null
+  },
+  "registrationNumber": null,
+  "traLicence": null,
+  "social": {
+    "instagram": null,
+    "facebook": null,
+    "linkedin": null,
+    "youtube": null,
+    "tiktok": null
+  },
+  "policiesApproved": false,
+  "faviconApproved": false
+}

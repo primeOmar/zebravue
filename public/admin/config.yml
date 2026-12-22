@@ -1,0 +1,153 @@
+# Decap CMS — lets non-technical staff edit content (Brief §7).
+# Backend: Git Gateway via Netlify Identity (enable Identity + Git Gateway, invite-only, MFA where supported).
+# Each save commits to the repository and triggers a rebuild.
+backend:
+  name: git-gateway
+  branch: main
+
+# Editorial workflow: Drafts → In review → Ready, so nothing publishes without approval.
+publish_mode: editorial_workflow
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# For local editing: run `npx decap-server` alongside `npm run dev`, then open /admin/
+local_backend: true
+
+collections:
+  - name: journeys
+    label: Sample Journeys / Packages
+    label_singular: Journey
+    folder: src/content/journeys
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{status}}{{approved}}"
+    sortable_fields: [title, order]
+    fields:
+      - { name: title, label: Title (approved product name), widget: string }
+      - name: division
+        label: Division
+        widget: select
+        options:
+          - { label: Diplomatic Journeys, value: diplomatic }
+          - { label: Academic Expeditions, value: academic }
+          - { label: MICE & Executive Travel, value: mice }
+          - { label: Signature Luxury Safaris, value: safari }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft, hint: "Draft entries are never shown on the website." }
+      - { name: approved, label: "Operations/Finance approved (itinerary, suppliers, price)", widget: boolean, default: false, hint: "Leave OFF for concepts. Prices only show when this is ON and price is set visible." }
+      - { name: order, label: Display order, widget: number, default: 100 }
+      - { name: summary, label: Summary, widget: text }
+      - { name: durationLabel, label: Duration label, widget: string, hint: "e.g. 8–12 days (indicative) or 9 days / 8 nights" }
+      - { name: durationMinDays, label: Min days, widget: number }
+      - { name: durationMaxDays, label: Max days, widget: number }
+      - { name: destinations, label: Route / key locations, widget: list }
+      - { name: countries, label: Countries, widget: select, multiple: true, options: [Kenya, Tanzania] }
+      - { name: travelStyle, label: Travel styles, widget: list, hint: "e.g. Private, Luxury, Academic, Corporate" }
+      - { name: audience, label: Suited to, widget: string }
+      - { name: highlights, label: Highlights (deliverable only), widget: list }
+      - name: itinerary
+        label: Daily itinerary
+        widget: list
+        required: false
+        fields:
+          - { name: day, label: Day, widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: detail, label: Detail, widget: text }
+      - { name: accommodation, label: Accommodation, widget: text, hint: "Name a property ONLY after supplier agreement/availability." }
+      - { name: transportGuide, label: Transport & guide, widget: text, required: false }
+      - { name: inclusions, label: Inclusions, widget: list, required: false }
+      - { name: exclusions, label: Exclusions, widget: list, required: false }
+      - name: price
+        label: Price
+        widget: object
+        fields:
+          - { name: visible, label: Show price on website, widget: boolean, default: false }
+          - { name: amount, label: Amount, widget: string, required: false }
+          - { name: currency, label: Currency, widget: string, required: false }
+          - { name: basis, label: "Basis (e.g. per person sharing)", widget: string, required: false }
+          - { name: validity, label: Validity, widget: string, required: false }
+          - { name: notes, label: Price variables / notes, widget: text, required: false }
+      - { name: terms, label: Terms / safety note, widget: text, required: false }
+      - name: seo
+        label: SEO
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: SEO title, widget: string, required: false }
+          - { name: description, label: Meta description, widget: text, required: false }
+      - { name: body, label: Overview, widget: markdown }
+
+  - name: destinations
+    label: Destinations
+    folder: src/content/destinations
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: country, label: Country, widget: select, options: [Kenya, Tanzania] }
+      - { name: status, label: Status, widget: select, options: [draft, published], default: draft }
+      - { name: kind, label: Kind, widget: select, options: [country, place], default: place }
+      - { name: order, label: Display order, widget: number, default: 100 }
+      - { name: summary, label: Summary, widget: text }
+      - { name: experiences, label: Main experiences, widget: list }
+      - { name: travellerTypes, label: Suitable traveller types, widget: list }
+      - { name: suggestedDuration, label: Suggested duration & combinations, widget: text, required: false }
+      - { name: places, label: Places, widget: list }
+      - { name: seasonality, label: Seasons & planning, widget: text, required: false }
+      - { name: seasonalityVerified, label: "Seasonality verified from official sources (and dated)", widget: boolean, default: false, hint: "Seasonality text is hidden on the live site until this is ON." }
+      - name: seo
+        label: SEO
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: SEO title, widget: string, required: false }
+          - { name: description, label: Meta description, widget: text, required: false }
+      - { name: body, label: Editorial overview, widget: markdown }
+
+  - name: faqs
+    label: FAQs
+    files:
+      - name: faqs
+        label: FAQs
+        file: src/content/faqs/faqs.json
+        fields:
+          - name: faqs
+            label: Questions
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: id, label: "ID (unique, lowercase-with-dashes)", widget: string }
+              - { name: category, label: Category, widget: string }
+              - { name: order, label: Order, widget: number }
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: company
+        label: Company details & contact
+        file: src/content/settings/company.json
+        fields:
+          - { name: domain, label: "Website domain (e.g. https://www.example.com)", widget: string, required: false }
+          - { name: logo, label: Official logo, widget: image, required: false, hint: "Upload the master SVG/PNG. Do not alter the emblem." }
+          - name: contact
+            label: Contact details (verified only)
+            widget: object
+            fields:
+              - { name: email, label: Public business email, widget: string, required: false }
+              - { name: phone, label: Public telephone, widget: string, required: false }
+              - { name: whatsapp, label: "WhatsApp number (digits incl. country code)", widget: string, required: false, hint: "Company number only — never a personal number without approval." }
+              - { name: address, label: Office address, widget: text, required: false, hint: "Leave EMPTY until the office agreement exists and suitability is confirmed." }
+          - { name: registrationNumber, label: Company registration number, widget: string, required: false }
+          - { name: traLicence, label: TRA licence number, widget: string, required: false, hint: "Leave EMPTY until the licence is issued and verified." }
+          - name: social
+            label: Social profiles (full URLs)
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+          - { name: policiesApproved, label: Policies legally reviewed and approved, widget: boolean, default: false }

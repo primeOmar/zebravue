@@ -1,0 +1,88 @@
+{
+  "faqs": [
+    {
+      "id": "how-enquire",
+      "category": "Enquiries",
+      "order": 1,
+      "question": "How do I start planning a journey?",
+      "answer": "Send us an enquiry using the form on our Contact page, with your dates, group size, interests and anything else we should know. We will acknowledge it, ask any questions needed to understand your requirements, check feasibility with our suppliers, and then prepare a tailored proposal."
+    },
+    {
+      "id": "is-booking",
+      "category": "Enquiries",
+      "order": 2,
+      "question": "Does submitting an enquiry confirm a booking?",
+      "answer": "No. An enquiry is a request for information and a proposal. A booking is confirmed only when you accept a written proposal and its terms and complete any steps those terms require."
+    },
+    {
+      "id": "custom",
+      "category": "Custom itineraries",
+      "order": 3,
+      "question": "Can you change the sample journeys?",
+      "answer": "Yes. Our sample journeys are programme concepts that show what is possible. Every itinerary is prepared individually around your dates, pace, interests and budget."
+    },
+    {
+      "id": "institutional",
+      "category": "Custom itineraries",
+      "order": 4,
+      "question": "Can you arrange visits to embassies, government offices or universities?",
+      "answer": "We can request institutional visits on your behalf through official channels. Access is never guaranteed: a visit is included in your programme only once the host has confirmed it in writing."
+    },
+    {
+      "id": "payments",
+      "category": "Payments & cancellation",
+      "order": 5,
+      "question": "How do payments work?",
+      "answer": "We do not take payments through the website. Prices, payment schedule and accepted payment methods are set out in your written proposal and our Booking Terms & Conditions."
+    },
+    {
+      "id": "cancellation",
+      "category": "Payments & cancellation",
+      "order": 6,
+      "question": "What is your cancellation policy?",
+      "answer": "Cancellation and amendment terms depend on the services and suppliers in your programme. They are set out in your proposal and in our Cancellation, Amendment & Refund Policy, which we ask you to review before confirming."
+    },
+    {
+      "id": "visas",
+      "category": "Documents & visas",
+      "order": 7,
+      "question": "Do you arrange visas?",
+      "answer": "We can share guidance on entry requirements. Visa, immigration and health requirements are set by the relevant authorities, can change, and the final decision always rests with them, so please check official government sources for your nationality before you travel."
+    },
+    {
+      "id": "insurance",
+      "category": "Documents & visas",
+      "order": 8,
+      "question": "Do I need travel insurance?",
+      "answer": "We strongly advise all travellers to hold comprehensive travel insurance appropriate to their journey, including medical cover and evacuation, from the time of booking."
+    },
+    {
+      "id": "accessibility",
+      "category": "Accessibility & safety",
+      "order": 9,
+      "question": "Can you plan for accessibility or medical needs?",
+      "answer": "Please tell us about any mobility, dietary, medical or other requirements when you enquire. We will be honest about what each supplier, vehicle and location can and cannot accommodate."
+    },
+    {
+      "id": "safety",
+      "category": "Accessibility & safety",
+      "order": 10,
+      "question": "How do you approach safety?",
+      "answer": "We plan with safety in mind: we work with vetted suppliers, monitor relevant travel advisories, and brief travellers on local guidance. Wildlife sightings depend on nature and season, and we never guarantee them."
+    },
+    {
+      "id": "outbound",
+      "category": "Outbound travel",
+      "order": 11,
+      "question": "Do you arrange travel from Kenya to other countries?",
+      "answer": "Yes, for Kenya-based travellers we arrange tailor-made outbound travel where we can supply it lawfully. Our response will make clear which services we arrange directly and which are provided by third parties."
+    },
+    {
+      "id": "trade",
+      "category": "Travel trade",
+      "order": 12,
+      "question": "Do you work with overseas travel agencies and tour operators?",
+      "answer": "Yes. We welcome enquiries from agencies and operators looking for a Kenya and East Africa ground partner. Please use the Travel Trade enquiry form to start a conversation about ground handling and contracting."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Netlify Forms detection file (required for Next.js on Netlify).
+  Netlify scans this static file at deploy to register the forms; the React
+  EnquiryForm component POSTs to /__forms.html. Keep field names in sync with
+  src/components/EnquiryForm.tsx. Not linked from the site and not indexed.
+-->
+<html><head><meta name="robots" content="noindex"><title>Forms</title></head><body>
+<form name="enquiry-bespoke" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="form-name" type="hidden" value="enquiry-bespoke"><input name="bot-field"><input name="journey">
+  <input name="name"><input name="email" type="email"><input name="phone"><input name="country">
+  <input name="enquiry_type"><input name="direction"><input name="dates"><input name="group_size"><input name="interests">
+  <input name="budget"><textarea name="message"></textarea><input name="consent">
+</form>
+<form name="enquiry-general" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="form-name" type="hidden" value="enquiry-general"><input name="bot-field"><input name="journey">
+  <input name="name"><input name="email" type="email"><input name="phone"><input name="country">
+  <input name="enquiry_type"><input name="direction"><input name="dates"><input name="group_size"><input name="interests">
+  <input name="budget"><textarea name="message"></textarea><input name="consent">
+</form>
+<form name="enquiry-institutional" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="form-name" type="hidden" value="enquiry-institutional"><input name="bot-field"><input name="journey">
+  <input name="name"><input name="email" type="email"><input name="phone"><input name="country">
+  <input name="organisation"><input name="role"><input name="enquiry_type"><input name="purpose">
+  <input name="dates"><input name="group_size"><input name="budget"><textarea name="message"></textarea><input name="consent">
+</form>
+<form name="enquiry-trade" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="form-name" type="hidden" value="enquiry-trade"><input name="bot-field"><input name="journey">
+  <input name="name"><input name="email" type="email"><input name="phone"><input name="country">
+  <input name="organisation"><input name="role"><input name="source_markets"><input name="enquiry_type">
+  <textarea name="message"></textarea><input name="consent">
+</form>
+</body></html>

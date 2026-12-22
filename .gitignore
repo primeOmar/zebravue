@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+.netlify/
+
+# Raw client media (163 MB). Optimised derivatives live in public/media/photos.
+assets-source/
