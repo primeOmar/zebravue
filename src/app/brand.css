@@ -61,9 +61,6 @@ h1 em, h2 em, h3 em, .st__w--accent {
 }
 .site-nav__sub { border-top-color: var(--gold-light) !important; }
 
-/* Staging notice: a small fixed pill, so it never fights the overlay header */
-.staging-bar { position: fixed; z-index: 150; left: 1rem; top: calc(88px + .75rem); bottom: auto; max-width: min(420px, calc(100vw - 2rem)); border-radius: 4px; text-align: left; font-size: .72rem; box-shadow: 0 8px 30px rgba(0,0,0,.35); opacity: .92; }
-@media (max-width: 640px) { .staging-bar { font-size: .6rem; padding: .3rem .55rem; max-width: 200px; left: .5rem; top: calc(88px + .5rem); bottom: auto; line-height: 1.35; } }
 
 /* ---------- Intro ---------- */
 .intro { display: none; }

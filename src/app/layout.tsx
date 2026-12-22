@@ -10,7 +10,7 @@ import JsonLd from '@/components/JsonLd';
 import SmoothScroll from '@/components/motion/SmoothScroll';
 import MotionDirector from '@/components/motion/MotionDirector';
 import Intro from '@/components/motion/Intro';
-import { nav, site, STAGING } from '@/lib/site';
+import { nav, site } from '@/lib/site';
 import { metadataBase, orgJsonLd } from '@/lib/seo';
 
 // Fonts are downloaded at build time and self-hosted (no requests to Google from visitors' browsers).
@@ -39,11 +39,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionDirector />
         <Intro />
         <a className="skip-link" href="#main">Skip to content</a>
-        {STAGING && (
-          <div className="staging-bar" role="note">
-            STAGING PREVIEW — not for publication. Red markers show items awaiting client input. See OPEN_ITEMS.md.
-          </div>
-        )}
         <Header nav={nav} logo={<Logo />} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
