@@ -64,7 +64,7 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 500; color: var(--gold-de
 }
 
 /* ---------- Destinations ---------- */
-.dest-intro { overflow: hidden; padding-bottom: 0; }
+.dest-intro { overflow: hidden; overflow: clip visible; padding-bottom: 0; } /* clip sideways only: the curved top edge sits above the box */
 .db { position: relative; padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem); }
 .db__name {
   position: relative; z-index: 2; margin: 0 0 -0.14em; pointer-events: none;

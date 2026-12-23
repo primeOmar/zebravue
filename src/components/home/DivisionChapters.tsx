@@ -38,7 +38,7 @@ export default function DivisionChapters({ chapters }: { chapters: Chapter[] }) 
       const media = gsap.utils.toArray<HTMLElement>('.ch__media', el);
       const copy = gsap.utils.toArray<HTMLElement>('.ch__copy', el);
       gsap.set(copy.slice(1), { autoAlpha: 0 });
-      gsap.set(media.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.set(media.slice(1), { clipPath: 'ellipse(150% 0% at 50% 100%)' });
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -51,10 +51,10 @@ export default function DivisionChapters({ chapters }: { chapters: Chapter[] }) 
       tl.to('.ch__progress-fill', { scaleY: 1, duration: n - 1 }, 0);
       for (let i = 1; i < n; i++) {
         const at = i - 0.6;
-        // Next photograph sweeps up over the last (a clean cut, never a muddy double exposure)
+        // Next photograph sweeps up over the last on a curved edge (a clean cut, never a muddy double exposure)
         tl.to(copy[i - 1], { autoAlpha: 0, y: -30, duration: 0.25 }, at)
           .to(media[i - 1], { yPercent: -12, duration: 0.6, ease: 'power1.in' }, at)
-          .to(media[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut' }, at)
+          .to(media[i], { clipPath: 'ellipse(150% 160% at 50% 100%)', duration: 0.6, ease: 'power2.inOut' }, at)
           .fromTo(media[i].querySelector('.media-fill, .imgslot'), { scale: 1.25 }, { scale: 1, duration: 0.6, ease: 'power2.out' }, at)
           .fromTo(copy[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.3 }, at + 0.3);
       }

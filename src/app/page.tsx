@@ -99,7 +99,7 @@ export default function Home() {
 
       <DivisionChapters chapters={chapters} />
 
-      <section className="section dest-intro" aria-labelledby="dest-h">
+      <section className="section dest-intro" data-curve aria-labelledby="dest-h">
         <div className="wrap section-head">
           <p className="eyebrow">Destinations</p>
           <h2 id="dest-h">Kenya at home. <em>Tanzania</em> alongside.</h2>

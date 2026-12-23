@@ -23,7 +23,7 @@ export default function Statement({ eyebrow, segments, children }: { eyebrow: st
   }, { scope: root });
 
   return (
-    <section ref={root} className="st section">
+    <section ref={root} className="st section" data-curve>
       <div className="wrap">
         <p className="eyebrow">{eyebrow}</p>
         <p className="st__text">

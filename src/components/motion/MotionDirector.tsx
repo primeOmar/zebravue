@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *  - section headings rise line by line from behind a mask
  *  - eyebrow rules draw in, ledes fade up
  *  - framed images open with a vertical wipe
+ *  - [data-curve] sections rise with an arched top edge that flattens on scroll
  * Elements opt out with [data-no-anim]. Nothing is hidden unless this runs (no-JS / reduced motion = static page).
  */
 const HEADINGS = 'main h2:not(.sr-only), .page-hero h1, .hero h1';
@@ -56,6 +57,14 @@ export default function MotionDirector() {
             clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
             scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 35%', scrub: 0.6 },
           });
+        });
+
+        // Curved edges: a light section arches up over the photograph before it as it rises
+        gsap.utils.toArray<HTMLElement>("main [data-curve]").forEach((sec) => {
+          // Flat at rest, arches as it starts to rise, flat again once it has arrived (never covers a resting hero)
+          gsap.timeline({ scrollTrigger: { trigger: sec, start: "top bottom", end: "top 20%", scrub: 0.4 } })
+            .fromTo(sec, { "--curve": 0 }, { "--curve": 1, ease: "power1.out", duration: 0.35 })
+            .to(sec, { "--curve": 0, ease: "power1.inOut", duration: 0.65 });
         });
       });
       ScrollTrigger.refresh();
